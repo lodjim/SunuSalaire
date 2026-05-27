@@ -80,8 +80,22 @@ function PayslipDetail({ payslip, onClose }: { payslip: Payslip; onClose: () => 
             <span className="text-muted-foreground">Gross Pay</span>
             <span>{payslip.gross_pay.toLocaleString("fr-SN")} FCFA</span>
           </div>
+          <Separator />
+          <p className="text-muted-foreground text-xs font-medium uppercase tracking-wide">Deductions</p>
           <div className="flex justify-between">
-            <span className="text-muted-foreground">Deductions</span>
+            <span className="text-muted-foreground pl-2">Income Tax</span>
+            <span className="text-destructive">-{payslip.income_tax.toLocaleString("fr-SN")} FCFA</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground pl-2">Social Security (IPRES)</span>
+            <span className="text-destructive">-{payslip.social_security.toLocaleString("fr-SN")} FCFA</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-muted-foreground pl-2">Health Insurance</span>
+            <span className="text-destructive">-{payslip.health_insurance.toLocaleString("fr-SN")} FCFA</span>
+          </div>
+          <div className="flex justify-between text-muted-foreground border-t pt-1">
+            <span>Total Deductions</span>
             <span className="text-destructive">-{payslip.deductions.toLocaleString("fr-SN")} FCFA</span>
           </div>
           <Separator />

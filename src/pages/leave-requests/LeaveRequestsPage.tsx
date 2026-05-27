@@ -20,12 +20,17 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../../components/ui/ta
 import { Input } from "../../components/ui/input"
 import type { LeaveRequest } from "../../types"
 
-const schema = z.object({
-  leave_type_id: z.string().min(1, "Select a leave type"),
-  start_date: z.string().min(1, "Start date is required"),
-  end_date: z.string().min(1, "End date is required"),
-  reason: z.string().min(1, "Reason is required"),
-})
+const schema = z
+  .object({
+    leave_type_id: z.string().min(1, "Select a leave type"),
+    start_date: z.string().min(1, "Start date is required"),
+    end_date: z.string().min(1, "End date is required"),
+    reason: z.string().min(1, "Reason is required"),
+  })
+  .refine((v) => !v.start_date || !v.end_date || v.end_date >= v.start_date, {
+    message: "End date must not be before start date",
+    path: ["end_date"],
+  })
 
 type FormValues = z.infer<typeof schema>
 

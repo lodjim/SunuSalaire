@@ -39,6 +39,9 @@ export interface Payslip {
   employee_id: string
   period_id: string
   gross_pay: number
+  income_tax: number
+  social_security: number
+  health_insurance: number
   deductions: number
   net_pay: number
   generated_at: string
